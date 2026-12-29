@@ -1,5 +1,6 @@
 package com.first.project.controller;
 
+import com.first.project.test.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,9 +18,10 @@ import org.springframework.web.bind.annotation.RestController;
             return new ResponseEntity<>("Hello World!", HttpStatus.OK);
         }
 
-        @GetMapping("/bye")
-        public ResponseEntity<?> bye(){
-            return new ResponseEntity<>("bye World!", HttpStatus.OK);
+        @GetMapping("/test")
+        public ResponseEntity<?> test(){
+            Test test = new Test();
+            return new ResponseEntity<>(test.getNum() ,HttpStatus.OK);
         }
 
 
