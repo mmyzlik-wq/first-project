@@ -1,8 +1,5 @@
 package com.first.project.model;
 
-
-import lombok.Getter;
-import lombok.Setter;
 import org.hibernate.validator.constraints.Length;
 
 import javax.persistence.*;
@@ -13,8 +10,7 @@ import java.io.Serializable;
 
 @Entity
 @Table(name="student2")
-@Getter
-@Setter
+
 public class Student implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -25,6 +21,14 @@ public class Student implements Serializable {
     @NotBlank
     @Length(min = 5, max = 30)
     private String fullName;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     @Min(100)
     @Max(800)
@@ -40,6 +44,46 @@ public class Student implements Serializable {
 
     @Length(max = 500)
     private String profilePicture;
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public Integer getPsychometricScore() {
+        return psychometricScore;
+    }
+
+    public void setPsychometricScore(Integer psychometricScore) {
+        this.psychometricScore = psychometricScore;
+    }
+
+    public Double getGraduationScore() {
+        return graduationScore;
+    }
+
+    public void setGraduationScore(Double graduationScore) {
+        this.graduationScore = graduationScore;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getProfilePicture() {
+        return profilePicture;
+    }
+
+    public void setProfilePicture(String profilePicture) {
+        this.profilePicture = profilePicture;
+    }
 
     public Student() {
     }
